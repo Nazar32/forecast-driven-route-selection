@@ -74,6 +74,7 @@ Re-running these commands overwrites the corresponding files in `results/` with 
 | `transfer` | severe weather in the United States |
 | `propagation` | spatial propagation features (Section S16) |
 | `benchmark` | storage backends (needs the databases of `benchmark/`) |
+| `revision` | value of routing and of forecasting, minute-level exposure (first revision; the scripts refuse to overwrite their outputs, so move the stored files away first) |
 | `tables` | tables and figures into `paper/` |
 
 Model trainings use all cores; run one training at a time.
@@ -101,11 +102,13 @@ Model trainings use all cores; run one training at a time.
 | Sensitivity to candidate generation (VI-D, S4) | `p3_sens.py` | `p3v7/sens/` |
 | Rolling windows, components of the forecast (VI-E, S5, S15) | `p3_raion_exp.py` | `p3v6/raion_exp/obl_W0` to `obl_W3c`, development runs listed in `PREREG.md` |
 | Confirmation tests (VI-F) | `p3_raion_exp.py` | `p3v6/raion_exp/obl_c2025`, `anchor_final`, `robustness_ci.json` |
+| Value of routing and value of forecasting (VI-F) | `p3_r1_decomp.py` | `p3v6/r1_decomp.json` |
 | Transfer to severe weather (VI-G) | `p3_transfer_graph.py`, `p3_transfer.py`, `p3_transfer_c4.py`, `p3_transfer_lead.py` | `p3v7/transfer/`, `p3v7/transfer_c4.json` |
 | Price of lower exposure: time (VI-H) | `p3_tradeoff.py` | `p3v7/tradeoff_summary.json`, `p3v7/pareto_*.csv` |
 | Price of lower exposure: road conditions (VI-I) | `p3_infocriteria.py`, `p3_multicrit.py` | `p3v7/infocriteria*.{csv,json}`, `p3v7/multicrit_summary.json` |
 | Operational aspects, worked example (VI-J, S3, S9) | `p3_extra.py` | `p3v7/extra_summary.json` |
 | Storage backends (VI-K, S11) | `p3_graphdb_bench.py`, `p3_graphdb_scale.py`, `p3_scale_summary.py` | `p3/bench_*.json`, `p3/scale_*.json`, `p3/scale_summary.md` |
+| Minute-level exposure (III-B, VII-C, S19) | `p3_r1_minute.py` | `p3v6/r1_minute/`, protocol `PREREG.md` there |
 | Size of the effect, propagation features (VII-A, S16) | `p3_graph_diag.py`, `p3_graph_diag_cmp.py` | `p3v8/graph_diag/compare.json` |
 | Supplementary tables | `p3_supp_tables.py`, `p3_supp_perod_table.py` | `paper/*.tex` |
 | Figures | `p3_paper_figs.py` | `paper/images/` |

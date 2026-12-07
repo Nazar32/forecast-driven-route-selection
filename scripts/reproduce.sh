@@ -2,7 +2,7 @@
 # Commands that produce the results of the paper, in order. Each block can be run on its own: the inputs
 # it needs are stored in the repository (road graphs, district presence, forecasts of the frozen runs).
 # Run from the repository root:  bash scripts/reproduce.sh <block>   (blocks: graphs, unanchored, forecast,
-# export, pipeline, transfer, propagation, benchmark, tables).  Run model trainings one at a time.
+# export, pipeline, transfer, propagation, benchmark, tables, revision).  Run model trainings one at a time.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PY=${PYTHON:-python}
@@ -67,6 +67,11 @@ benchmark)    # storage backends; start the databases first: docker compose -f b
     for g in roadgraph roadgraph_osm_primary roadgraph_osm_secondary; do $PY src/p3_graphdb_scale.py --graph $g --backend $b; done
   done
   $PY src/p3_scale_summary.py
+  ;;
+revision)     # first revision: value of routing and of forecasting (VI-F), minute-level exposure (S19, PREREG.md there)
+  $PY src/p3_r1_decomp.py
+  $PY src/p3_r1_minute.py obl_c2025
+  $PY src/p3_r1_minute.py anchor_final
   ;;
 tables)       # tables and figures of the paper into paper/
   env P3_RESULTS=p3v7 "${DEV[@]}" $PY src/p3_supp_tables.py
